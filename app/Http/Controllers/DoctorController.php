@@ -7,7 +7,6 @@ use App\Models\Doctor;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 
 class DoctorController extends Controller
@@ -53,7 +52,7 @@ class DoctorController extends Controller
                 $user = User::create([
                     'name' => $request->name,
                     'email' => $request->email,
-                    'password' => Hash::make($request->password),
+                    'password' => $request->password,
                     'role' => 'doctor',
                 ]);
 
@@ -69,6 +68,9 @@ class DoctorController extends Controller
 
                 // 3. Attach Branches
                 $doctor->branches()->attach($request->branches);
+
+                // 4. Send Credentials Email
+                \Illuminate\Support\Facades\Mail::to($user->email)->send(new \App\Mail\DoctorCredentialsMail($user, $request->password));
             });
 
             return redirect()->route('admin.dashboard')->with('success', 'Doctor created successfully.');

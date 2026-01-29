@@ -20,4 +20,9 @@ class Branch extends Model
     {
         return $this->belongsToMany(Doctor::class, 'branch_doctor');
     }
+
+    public function appointments()
+    {
+        return $this->hasMany(Appointment::class);
+    }
 }

@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
+
 use App\Models\User;
 
 class UserSeeder extends Seeder
@@ -13,28 +13,32 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // Admin
-        User::create([
-            'name' => 'System Admin',
-            'email' => 'admin@healthapp.com',
-            'password' => Hash::make('password'),
-            'role' => 'admin',
-        ]);
-
         // Doctor
-        User::create([
+        $doctorUser = User::create([
             'name' => 'Dr. Smith',
             'email' => 'doctor@healthapp.com',
-            'password' => Hash::make('password'),
+            'password' => 'password',
             'role' => 'doctor',
         ]);
 
+        $doctorUser->doctor()->create([
+            'specialization' => 'General Physician',
+            'qualification' => 'MBBS, FCPS',
+            'experience_years' => 10,
+            'consultation_fee' => 500,
+            'status' => true,
+        ]);
+
         // Patient
-        User::create([
+        $patientUser = User::create([
             'name' => 'John Doe',
             'email' => 'patient@healthapp.com',
-            'password' => Hash::make('password'),
+            'password' => 'password',
             'role' => 'patient',
+        ]);
+
+        $patientUser->patient()->create([
+            'is_profile_complete' => false,
         ]);
     }
 }

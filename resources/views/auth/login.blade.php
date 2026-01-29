@@ -72,10 +72,20 @@
             </div>
         </div>
 
+        <!-- Submit Button -->
         <div>
             <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition duration-150 ease-in-out">
-                Sign in
+                Sign In
             </button>
+        </div>
+
+        <div class="mt-6 text-center">
+            <p class="text-sm text-gray-600">
+                Don't have an account? 
+                <a href="{{ route('register') }}" class="font-medium text-teal-600 hover:text-teal-500">
+                    Register as a Patient
+                </a>
+            </p>
         </div>
     </form>
 </x-guest-layout>

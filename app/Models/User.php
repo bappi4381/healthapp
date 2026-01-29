@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -39,6 +40,14 @@ class User extends Authenticatable
     public function doctor()
     {
         return $this->hasOne(Doctor::class);
+    }
+
+    /**
+     * Get the patient profile associated with the user.
+     */
+    public function patient()
+    {
+        return $this->hasOne(Patient::class);
     }
 
     /**
