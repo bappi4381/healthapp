@@ -16,7 +16,7 @@ class AdminUserSeeder extends Seeder
             ['email' => 'admin@healthapp.com'],
             [
                 'name' => 'System Admin',
-                'password' => 'admin123',
+                'password' => 'password',
                 'role' => 'admin',
             ]
         );

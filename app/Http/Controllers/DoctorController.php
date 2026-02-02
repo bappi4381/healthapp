@@ -79,4 +79,56 @@ class DoctorController extends Controller
             return back()->with('error', 'Failed to create doctor: ' . $e->getMessage())->withInput();
         }
     }
+
+    public function edit(Doctor $doctor)
+    {
+        $branches = Branch::where('is_active', true)->get();
+        return view('admin.doctors.edit', compact('doctor', 'branches'));
+    }
+
+    public function update(Request $request, Doctor $doctor)
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email,'.$doctor->user_id],
+            'specialization' => ['required', 'string', 'max:255'],
+            'qualification' => ['nullable', 'string', 'max:255'],
+            'experience_years' => ['nullable', 'integer', 'min:0'],
+            'consultation_fee' => ['nullable', 'numeric', 'min:0'],
+            'max_daily_appointments' => ['required', 'integer', 'min:1'],
+            'is_suspended' => ['required', 'boolean'],
+            'status' => ['required', 'boolean'],
+            'branches' => ['required', 'array', 'min:1'],
+            'branches.*' => ['exists:branches,id'],
+        ]);
+
+        try {
+            DB::transaction(function () use ($request, $doctor) {
+                // Update User
+                $doctor->user->update([
+                    'name' => $request->name,
+                    'email' => $request->email,
+                ]);
+
+                // Update Doctor Profile
+                $doctor->update([
+                    'specialization' => $request->specialization,
+                    'qualification' => $request->qualification,
+                    'experience_years' => $request->experience_years,
+                    'consultation_fee' => $request->consultation_fee,
+                    'max_daily_appointments' => $request->max_daily_appointments,
+                    'is_suspended' => $request->is_suspended,
+                    'status' => $request->status,
+                ]);
+
+                // Sync Branches
+                $doctor->branches()->sync($request->branches);
+            });
+
+            return redirect()->route('admin.doctors.index')->with('success', 'Doctor updated successfully.');
+
+        } catch (\Exception $e) {
+            return back()->with('error', 'Failed to update doctor: ' . $e->getMessage())->withInput();
+        }
+    }
 }

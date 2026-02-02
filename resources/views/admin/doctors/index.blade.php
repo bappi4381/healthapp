@@ -59,9 +59,9 @@
                                                 <span class="px-2 py-1 text-xs font-bold bg-red-500/10 text-red-400 rounded-full border border-red-500/20">Inactive</span>
                                             @endif
                                         </td>
-                                        <td class="p-4 text-right space-x-2">
-                                            <!-- Add Edit/Delete actions in future -->
-                                            <button class="text-gray-500 hover:text-white font-medium text-sm">View Details</button>
+                                        <td class="p-4 text-right space-x-3">
+                                            <a href="{{ route('admin.doctors.edit', $doctor) }}" class="text-teal-500 hover:text-teal-400 font-bold text-xs uppercase tracking-widest border border-teal-500/20 px-3 py-1.5 rounded-lg bg-teal-500/5 transition-all">Edit</a>
+                                            <a href="{{ route('admin.doctors.schedule', $doctor) }}" class="text-amber-500 hover:text-amber-400 font-bold text-xs uppercase tracking-widest border border-amber-500/20 px-3 py-1.5 rounded-lg bg-amber-500/5 transition-all">Schedule</a>
                                         </td>
                                     </tr>
                                 @empty

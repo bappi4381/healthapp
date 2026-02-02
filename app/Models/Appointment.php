@@ -11,9 +11,18 @@ class Appointment extends Model
         'doctor_id',
         'branch_id',
         'appointment_date',
+        'start_time',
+        'end_time',
         'status',
+        'appointment_type',
+        'cancellation_reason',
+        'rescheduled_from_id',
         'symptoms',
         'ai_prediction'
+    ];
+
+    protected $casts = [
+        'appointment_date' => 'datetime',
     ];
 
     /**

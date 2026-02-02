@@ -5,131 +5,155 @@
         </h2>
     </x-slot>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-gray-900 border border-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-white">
-                    
+    <div class="py-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative bg-slate-900/40 backdrop-blur-3xl border border-white/5 rounded-[3rem] shadow-2xl overflow-hidden group">
+                <!-- Background Glows -->
+                <div class="absolute -right-32 -top-32 w-80 h-80 bg-teal-500/5 rounded-full blur-[100px] group-hover:bg-teal-500/10 transition-all duration-700"></div>
+                <div class="absolute -left-32 -bottom-32 w-80 h-80 bg-blue-600/5 rounded-full blur-[100px] group-hover:bg-blue-600/10 transition-all duration-700"></div>
+
+                <div class="relative z-10 p-10 lg:p-16">
                     @if(session('success'))
-                        <div class="mb-4 bg-green-500/10 border border-green-500/50 text-green-400 px-4 py-3 rounded relative" role="alert">
-                            <span class="block sm:inline">{{ session('success') }}</span>
+                        <div class="mb-8 p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-xl flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-500">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <span class="text-emerald-400 font-bold uppercase tracking-widest text-xs">{{ session('success') }}</span>
                         </div>
                     @endif
 
                     @if(session('error'))
-                        <div class="mb-4 bg-red-500/10 border border-red-500/50 text-red-400 px-4 py-3 rounded relative" role="alert">
-                            <span class="block sm:inline">{{ session('error') }}</span>
+                        <div class="mb-8 p-6 rounded-2xl bg-rose-500/10 border border-rose-500/20 backdrop-blur-xl flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-500">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </div>
+                            <span class="text-rose-400 font-bold uppercase tracking-widest text-xs">{{ session('error') }}</span>
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('admin.doctors.store') }}" class="space-y-6">
+                    <form method="POST" action="{{ route('admin.doctors.store') }}" class="space-y-12">
                         @csrf
 
                         <!-- Personal Info Section -->
-                        <div class="border-b border-gray-800 pb-6 mb-6">
-                            <h3 class="text-lg font-medium text-teal-400 mb-4">Personal Information</h3>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <!-- Name -->
+                        <div class="space-y-8">
+                            <div class="flex items-center gap-4 border-l-4 border-teal-500 pl-6">
                                 <div>
-                                    <label for="name" class="block text-sm font-medium text-gray-400">Full Name</label>
+                                    <h3 class="text-2xl font-black text-white tracking-tight">Personal Information</h3>
+                                    <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Basic identification and access</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div>
+                                    <label for="name" class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 pl-1">Full Name</label>
                                     <input type="text" name="name" id="name" value="{{ old('name') }}" required 
-                                           class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm text-white focus:border-teal-500 focus:ring-teal-500 sm:text-sm px-4 py-2">
-                                    @error('name') <span class="text-red-400 text-xs mt-1">{{ $message }}</span> @enderror
+                                           class="block w-full px-6 py-4 bg-slate-900/50 border border-slate-700/50 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 sm:text-sm transition-all shadow-inner">
+                                    @error('name') <span class="text-rose-500 text-[10px] font-bold mt-2 block pl-1">{{ $message }}</span> @enderror
                                 </div>
 
-                                <!-- Email -->
                                 <div>
-                                    <label for="email" class="block text-sm font-medium text-gray-400">Email Address</label>
+                                    <label for="email" class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 pl-1">Clinical Email</label>
                                     <input type="email" name="email" id="email" value="{{ old('email') }}" required 
-                                           class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm text-white focus:border-teal-500 focus:ring-teal-500 sm:text-sm px-4 py-2">
-                                    @error('email') <span class="text-red-400 text-xs mt-1">{{ $message }}</span> @enderror
+                                           class="block w-full px-6 py-4 bg-slate-900/50 border border-slate-700/50 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 sm:text-sm transition-all shadow-inner">
+                                    @error('email') <span class="text-rose-500 text-[10px] font-bold mt-2 block pl-1">{{ $message }}</span> @enderror
                                 </div>
 
-                                <!-- Password -->
                                 <div>
-                                    <label for="password" class="block text-sm font-medium text-gray-400">Password</label>
+                                    <label for="password" class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 pl-1">Temporary Security Key</label>
                                     <input type="password" name="password" id="password" required 
-                                           class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm text-white focus:border-teal-500 focus:ring-teal-500 sm:text-sm px-4 py-2">
-                                    @error('password') <span class="text-red-400 text-xs mt-1">{{ $message }}</span> @enderror
+                                           class="block w-full px-6 py-4 bg-slate-900/50 border border-slate-700/50 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 sm:text-sm transition-all shadow-inner" placeholder="••••••••">
+                                    @error('password') <span class="text-rose-500 text-[10px] font-bold mt-2 block pl-1">{{ $message }}</span> @enderror
                                 </div>
 
-                                <!-- Confirm Password -->
                                 <div>
-                                    <label for="password_confirmation" class="block text-sm font-medium text-gray-400">Confirm Password</label>
+                                    <label for="password_confirmation" class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 pl-1">Verify Security Key</label>
                                     <input type="password" name="password_confirmation" id="password_confirmation" required 
-                                           class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm text-white focus:border-teal-500 focus:ring-teal-500 sm:text-sm px-4 py-2">
+                                           class="block w-full px-6 py-4 bg-slate-900/50 border border-slate-700/50 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 sm:text-sm transition-all shadow-inner" placeholder="••••••••">
                                 </div>
                             </div>
                         </div>
 
                         <!-- Professional Info Section -->
-                        <div class="border-b border-gray-800 pb-6 mb-6">
-                            <h3 class="text-lg font-medium text-blue-400 mb-4">Professional Details</h3>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <!-- Specialization -->
+                        <div class="space-y-8">
+                            <div class="flex items-center gap-4 border-l-4 border-blue-500 pl-6">
                                 <div>
-                                    <label for="specialization" class="block text-sm font-medium text-gray-400">Specialization</label>
+                                    <h3 class="text-2xl font-black text-white tracking-tight">Professional Details</h3>
+                                    <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Medical specialization and experience</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div>
+                                    <label for="specialization" class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 pl-1">Medical Specialty</label>
                                     <input type="text" name="specialization" id="specialization" value="{{ old('specialization') }}" required placeholder="e.g. Cardiologist"
-                                           class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm text-white focus:border-teal-500 focus:ring-teal-500 sm:text-sm px-4 py-2">
-                                    @error('specialization') <span class="text-red-400 text-xs mt-1">{{ $message }}</span> @enderror
+                                           class="block w-full px-6 py-4 bg-slate-900/50 border border-slate-700/50 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all shadow-inner">
+                                    @error('specialization') <span class="text-rose-500 text-[10px] font-bold mt-2 block pl-1">{{ $message }}</span> @enderror
                                 </div>
 
-                                <!-- Qualification -->
                                 <div>
-                                    <label for="qualification" class="block text-sm font-medium text-gray-400">Qualification</label>
+                                    <label for="qualification" class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 pl-1">Academic Qualification</label>
                                     <input type="text" name="qualification" id="qualification" value="{{ old('qualification') }}" placeholder="e.g. MBBS, FCPS"
-                                           class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm text-white focus:border-teal-500 focus:ring-teal-500 sm:text-sm px-4 py-2">
-                                    @error('qualification') <span class="text-red-400 text-xs mt-1">{{ $message }}</span> @enderror
+                                           class="block w-full px-6 py-4 bg-slate-900/50 border border-slate-700/50 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all shadow-inner">
+                                    @error('qualification') <span class="text-rose-500 text-[10px] font-bold mt-2 block pl-1">{{ $message }}</span> @enderror
                                 </div>
 
-                                <!-- Experience Years -->
                                 <div>
-                                    <label for="experience_years" class="block text-sm font-medium text-gray-400">Experience (Years)</label>
+                                    <label for="experience_years" class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 pl-1">Experience (Years)</label>
                                     <input type="number" name="experience_years" id="experience_years" value="{{ old('experience_years') }}" min="0"
-                                           class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm text-white focus:border-teal-500 focus:ring-teal-500 sm:text-sm px-4 py-2">
-                                    @error('experience_years') <span class="text-red-400 text-xs mt-1">{{ $message }}</span> @enderror
+                                           class="block w-full px-6 py-4 bg-slate-900/50 border border-slate-700/50 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all shadow-inner">
+                                    @error('experience_years') <span class="text-rose-500 text-[10px] font-bold mt-2 block pl-1">{{ $message }}</span> @enderror
                                 </div>
 
-                                <!-- Consultation Fee -->
                                 <div>
-                                    <label for="consultation_fee" class="block text-sm font-medium text-gray-400">Consultation Fee</label>
+                                    <label for="consultation_fee" class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 pl-1">Consultation Fee (Global)</label>
                                     <input type="number" name="consultation_fee" id="consultation_fee" value="{{ old('consultation_fee') }}" min="0" step="0.01"
-                                           class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm text-white focus:border-teal-500 focus:ring-teal-500 sm:text-sm px-4 py-2">
-                                    @error('consultation_fee') <span class="text-red-400 text-xs mt-1">{{ $message }}</span> @enderror
+                                           class="block w-full px-6 py-4 bg-slate-900/50 border border-slate-700/50 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm transition-all shadow-inner">
+                                    @error('consultation_fee') <span class="text-rose-500 text-[10px] font-bold mt-2 block pl-1">{{ $message }}</span> @enderror
                                 </div>
                             </div>
                         </div>
 
                         <!-- Branch Assignment Section -->
-                        <div class="mb-6">
-                            <h3 class="text-lg font-medium text-purple-400 mb-4">Assign Branches</h3>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="space-y-8">
+                            <div class="flex items-center gap-4 border-l-4 border-purple-500 pl-6">
+                                <div>
+                                    <h3 class="text-2xl font-black text-white tracking-tight">Facility Distribution</h3>
+                                    <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Assign doctor to medical units</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 @foreach($branches as $branch)
-                                    <div class="relative flex items-start py-4 border border-gray-700 rounded p-4 bg-gray-800 hover:bg-gray-700/50 transition-colors">
-                                        <div class="min-w-0 flex-1 text-sm">
-                                            <label for="branch_{{ $branch->id }}" class="font-medium text-white select-none cursor-pointer">
-                                                {{ $branch->name }}
-                                            </label>
-                                            <p class="text-gray-500">{{ $branch->address }}</p>
+                                    <label class="relative flex items-center justify-between p-6 bg-slate-900/20 border border-slate-700/30 rounded-3xl cursor-pointer hover:bg-slate-900/40 transition-all group/branch">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover/branch:bg-purple-500 group-hover/branch:text-white transition-all">
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                                            </div>
+                                            <div>
+                                                <span class="block text-sm font-black text-white uppercase tracking-wider">{{ $branch->name }}</span>
+                                                <span class="block text-[10px] text-slate-500 font-bold mt-1 max-w-[200px] truncate">{{ $branch->address }}</span>
+                                            </div>
                                         </div>
-                                        <div class="ml-3 flex items-center h-5">
-                                            <input id="branch_{{ $branch->id }}" name="branches[]" value="{{ $branch->id }}" type="checkbox" 
-                                                class="focus:ring-teal-500 h-5 w-5 text-teal-600 border-gray-600 rounded bg-gray-900"
-                                                {{ (is_array(old('branches')) && in_array($branch->id, old('branches'))) ? 'checked' : '' }}>
-                                        </div>
-                                    </div>
+                                        <input name="branches[]" value="{{ $branch->id }}" type="checkbox" 
+                                               class="w-6 h-6 rounded-xl border-slate-700 bg-slate-900 text-teal-500 focus:ring-teal-500/20 focus:ring-offset-0 transition-all cursor-pointer"
+                                               {{ (is_array(old('branches')) && in_array($branch->id, old('branches'))) ? 'checked' : '' }}>
+                                    </label>
                                 @endforeach
                             </div>
-                            @error('branches') <span class="text-red-400 text-xs mt-1 block">{{ $message }}</span> @enderror
+                            @error('branches') <span class="text-rose-500 text-[10px] font-bold mt-2 block pl-1 leading-relaxed">{{ $message }}</span> @enderror
                         </div>
 
-                        <div class="flex items-center justify-end pt-6 border-t border-gray-800">
-                             <a href="{{ route('admin.dashboard') }}" class="text-gray-400 hover:text-white mr-4 transition-colors">Cancel</a>
-                            <button type="submit" class="inline-flex items-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-all shadow-lg shadow-teal-500/20">
-                                Create Doctor Account
+                        <div class="flex items-center justify-between pt-12 border-t border-white/5">
+                            <a href="{{ route('admin.dashboard') }}" class="text-slate-500 hover:text-white text-xs font-black uppercase tracking-[0.3em] transition-colors">Abort Process</a>
+                            <button type="submit" class="h-16 px-10 bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-400 hover:to-blue-500 text-white rounded-2xl font-black text-sm uppercase tracking-widest shadow-2xl shadow-teal-500/20 transition-all hover:-translate-y-1 active:scale-95">
+                                Establish Practitioner Profile
                             </button>
                         </div>
                     </form>
+                </div>
+            </div>
+        </div>
+    </div>
                 </div>
             </div>
         </div>

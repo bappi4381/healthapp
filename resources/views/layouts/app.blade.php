@@ -108,23 +108,38 @@
                                            class="block px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('admin.doctors.create') ? 'text-teal-400 font-medium translate-x-1' : 'text-slate-400 hover:text-white hover:translate-x-1' }}">
                                             Add New Doctor
                                         </a>
+                                        <a href="{{ route('admin.leaves.index') }}" 
+                                           class="block px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('admin.leaves.*') ? 'text-teal-400 font-medium translate-x-1' : 'text-slate-400 hover:text-white hover:translate-x-1' }}">
+                                            Time Off Registry
+                                        </a>
+                                        <a href="{{ route('admin.booking.create') }}" 
+                                           class="block px-3 py-2 rounded-lg text-sm transition-all duration-200 {{ request()->routeIs('admin.booking.create') ? 'text-teal-400 font-medium translate-x-1' : 'text-slate-400 hover:text-white hover:translate-x-1' }}">
+                                            Proxy Booking
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         @endif
 
-                        @if ($role === 'patient')
-                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group {{ request()->routeIs('patient.symptoms.*') ? 'bg-teal-500/10 text-teal-400 shadow-[0_0_15px_-5px_rgba(45,212,191,0.3)]' : 'text-slate-400 hover:text-white hover:bg-slate-800/50' }}">
-                                <svg class="w-5 h-5 transition-colors {{ request()->routeIs('patient.symptoms.*') ? 'text-teal-400' : 'text-slate-500 group-hover:text-teal-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-                                <span class="font-medium">Symptom Checker</span>
-                            </a>
-                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group {{ request()->routeIs('patient.appointments.*') ? 'bg-teal-500/10 text-teal-400 shadow-[0_0_15px_-5px_rgba(45,212,191,0.3)]' : 'text-slate-400 hover:text-white hover:bg-slate-800/50' }}">
-                                <svg class="w-5 h-5 transition-colors {{ request()->routeIs('patient.appointments.*') ? 'text-teal-400' : 'text-slate-500 group-hover:text-pink-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        @if ($role === 'doctor')
+                            <a href="{{ route('doctor.appointments.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group {{ request()->routeIs('doctor.appointments.*') ? 'bg-teal-500/10 text-teal-400 shadow-[0_0_15px_-5px_rgba(45,212,191,0.3)]' : 'text-slate-400 hover:text-white hover:bg-slate-800/50' }}">
+                                <svg class="w-5 h-5 transition-colors {{ request()->routeIs('doctor.appointments.*') ? 'text-teal-400' : 'text-slate-500 group-hover:text-teal-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                                 <span class="font-medium">My Appointments</span>
                             </a>
-                            <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group {{ request()->routeIs('patient.history.*') ? 'bg-teal-500/10 text-teal-400 shadow-[0_0_15px_-5px_rgba(45,212,191,0.3)]' : 'text-slate-400 hover:text-white hover:bg-slate-800/50' }}">
-                                <svg class="w-5 h-5 transition-colors {{ request()->routeIs('patient.history.*') ? 'text-teal-400' : 'text-slate-500 group-hover:text-blue-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                <span class="font-medium">Medical History</span>
+                            <a href="{{ route('doctor.schedule.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group {{ request()->routeIs('doctor.schedule.*') ? 'bg-teal-500/10 text-teal-400 shadow-[0_0_15px_-5px_rgba(45,212,191,0.3)]' : 'text-slate-400 hover:text-white hover:bg-slate-800/50' }}">
+                                <svg class="w-5 h-5 transition-colors {{ request()->routeIs('doctor.schedule.*') ? 'text-teal-400' : 'text-slate-500 group-hover:text-amber-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span class="font-medium">Work Schedule</span>
+                            </a>
+                        @endif
+
+                        @if ($role === 'patient')
+                            <a href="{{ route('patient.appointments.center') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group {{ request()->routeIs('patient.appointments.center') ? 'bg-teal-500/10 text-teal-400 shadow-[0_0_15px_-5px_rgba(45,212,191,0.3)]' : 'text-slate-400 hover:text-white hover:bg-slate-800/50' }}">
+                                <svg class="w-5 h-5 transition-colors {{ request()->routeIs('patient.appointments.center') ? 'text-teal-400' : 'text-slate-500 group-hover:text-teal-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                <span class="font-medium">Appointment Center</span>
+                            </a>
+                            <a href="{{ route('patient.appointments.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 group {{ request()->routeIs('patient.appointments.index') ? 'bg-teal-500/10 text-teal-400 shadow-[0_0_15px_-5px_rgba(45,212,191,0.3)]' : 'text-slate-400 hover:text-white hover:bg-slate-800/50' }}">
+                                <svg class="w-5 h-5 transition-colors {{ request()->routeIs('patient.appointments.index') ? 'text-teal-400' : 'text-slate-500 group-hover:text-pink-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span class="font-medium">Medical Records</span>
                             </a>
                         @endif
 

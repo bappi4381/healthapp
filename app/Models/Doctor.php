@@ -15,6 +15,8 @@ class Doctor extends Model
         'qualification',
         'experience_years',
         'consultation_fee',
+        'max_daily_appointments',
+        'is_suspended',
         'status',
     ];
 
@@ -31,5 +33,25 @@ class Doctor extends Model
     public function appointments()
     {
         return $this->hasMany(Appointment::class);
+    }
+
+    public function schedules()
+    {
+        return $this->hasMany(DoctorSchedule::class);
+    }
+
+    public function breaks()
+    {
+        return $this->hasMany(DoctorBreak::class);
+    }
+
+    public function leaves()
+    {
+        return $this->hasMany(DoctorLeave::class);
+    }
+
+    public function customSchedules()
+    {
+        return $this->hasMany(DoctorCustomSchedule::class);
     }
 }
